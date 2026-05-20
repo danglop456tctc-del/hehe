@@ -1,0 +1,22 @@
+@model DemoDatabase.Models.Book
+
+@{
+    ViewData["Title"] = "Chi tiết sách";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.Title" />
+    </div>
+    <div class="col-md-8">
+        <h1>@Model.Title</h1>
+        <p class="text-muted">Tác giả: @Model.Author</p>
+        <p class="text-muted">Thể loại: @Model.Category.CategoryName</p>
+        <p class="h4 text-danger">@Model.Price.ToString("N0") VND</p>
+        <p>@Model.Description</p>
+        <p>
+            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.BookId">Sửa</a>
+            <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+        </p>
+    </div>
+</div>

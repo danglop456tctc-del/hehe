@@ -1,0 +1,17 @@
+@model DemoDatabase.Models.Grade
+
+@{
+    ViewData["Title"] = "Delete Grade";
+}
+
+<h1>Delete Grade</h1>
+<h4>Are you sure you want to delete this grade?</h4>
+<div>
+    <h5>@Model.GradeName</h5>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="GradeId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to list</a>
+</form>

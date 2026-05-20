@@ -1,0 +1,57 @@
+﻿@model DemoDatabase.Models.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="home-page">
+    <div class="home-sidebar">
+        <div class="sidebar-box">
+            <h5>Chủ đề</h5>
+            <ul class="list-unstyled category-list">
+                @foreach (var category in Model.Categories)
+                {
+                    <li class="category-item @(category.Category == Model.SelectedCategory ? "active" : "")">
+                        <a asp-action="Index" asp-route-category="@category.Category">@category.Category
+                            (@category.Count)</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="home-content">
+            <div class="content-header">
+                <h2>Thêm mới</h2>
+                <p class="text-muted">Chọn sách để xem chi tiết, xóa hoặc thêm vào giỏ hàng.</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var book in Model.Books)
+                {
+                    <div class="col">
+                        <div class="book-card card h-100">
+                            <img src="@book.ImageUrl" class="card-img-top book-cover" alt="@book.Title" />
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">@book.Title</h5>
+                                <p class="text-secondary mb-1">Tác giả: @book.Author</p>
+                                <p class="text-muted small mb-2">Thể loại: @book.Category.CategoryName</p>
+                                <p class="card-text text-truncate">@book.Description</p>
+                                <div class="mt-auto">
+                                    <div class="book-price mb-2">@book.Price.ToString("N0") VND</div>
+                                    <div class="d-flex gap-2">
+                                        <a class="btn btn-outline-primary btn-sm flex-fill" asp-action="Details"
+                                           asp-route-id="@book.BookId">Chi tiết</a>
+                                        <a class="btn btn-primary btn-sm flex-fill" asp-controller="Book" asp-action="Edit"
+                                           asp-route-id="@book.BookId">Sửa</a>
+                                        <a class="btn btn-danger btn-sm flex-fill" asp-controller="Book" asp-action="Delete"
+                                           asp-route-id="@book.BookId">Xóa</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>

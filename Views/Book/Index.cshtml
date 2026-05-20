@@ -1,0 +1,40 @@
+@model IEnumerable<DemoDatabase.Models.Book>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+}
+
+<h1>Quản lý sách</h1>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Thêm sách mới</a>
+</p>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Tiêu đề</th>
+            <th>Tác giả</th>
+            <th>Thể loại</th>
+            <th>Giá</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><img src="@item.ImageUrl" alt="@item.Title"
+                             style="max-width:100px; max-height:80px; object-fit:cover;" /></td>
+                    <td>@item.Title</td>
+                    <td>@item.Author</td>
+                    <td>@item.Category.CategoryName</td>
+                    <td>@item.Price.ToString("N0") VND</td>
+                    <td>
+                        <a class="btn btn-secondary btn-sm" asp-action="Details" asp-route-id="@item.BookId">Chi tiết</a>
+                        <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.BookId">Sửa</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.BookId">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>

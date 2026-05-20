@@ -1,0 +1,26 @@
+@model DemoDatabase.Models.Book
+
+@{
+    ViewData["Title"] = "Xóa sách";
+}
+
+<h1>Xóa sách</h1>
+
+<h3>Bạn có chắc muốn xóa sách này?</h3>
+<div>
+    <h4>@Model.Title</h4>
+    <dl class="row">
+        <dt class="col-sm-2">Tác giả</dt>
+        <dd class="col-sm-10">@Model.Author</dd>
+        <dt class="col-sm-2">Thể loại</dt>
+        <dd class="col-sm-10">@Model.Category.CategoryName</dd>
+        <dt class="col-sm-2">Giá</dt>
+        <dd class="col-sm-10">@Model.Price.ToString("N0") VND</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="BookId" />
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

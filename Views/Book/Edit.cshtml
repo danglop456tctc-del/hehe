@@ -1,0 +1,56 @@
+@model DemoDatabase.Models.Book
+
+@{
+    ViewData["Title"] = "Sửa sách";
+}
+
+<h1>Sửa sách</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="BookId" />
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Author" class="form-label"></label>
+        <input asp-for="Author" class="form-control" />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Thể loại</label>
+        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ảnh bìa</label>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+        <div class="form-text">Chọn ảnh bìa từ máy tính (jpg, png, gif). Nếu không chọn ảnh mới, ảnh hiện tại sẽ giữ
+            nguyên.</div>
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="mt-3">
+                    <p>Preview ảnh hiện tại:</p>
+                    <img src="@Model.ImageUrl" alt="Preview" class="img-fluid" style="max-height:200px; object-fit:cover;" />
+                </div>
+            }
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
