@@ -1,0 +1,54 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+/bin/
+/obj/
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# Dotnet publish
+*/publish/
+
+# NuGet
+*.nupkg
+packages/
+
+# Runtime
+*.dll
+*.exe
+*.pdb
+
+# Azure Web App publish
+.publish/
+
+# IIS
+*.vspscc
+
+# User secrets
+secrets.json
+
+# Logs
+*.log
+
+# Files built by Visual Studio
+*.cache
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Database files
+*.mdf
+*.ldf
+
+# published wwwroot
+wwwroot/
