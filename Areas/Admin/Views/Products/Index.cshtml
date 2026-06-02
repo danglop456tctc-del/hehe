@@ -1,0 +1,45 @@
+@model IReadOnlyList<_2380601787_nhdphuong_Buoi6.Models.Product>
+@{
+    ViewData["Title"] = "Quan ly product";
+}
+
+<div class="section-header">
+    <div>
+        <p class="section-kicker">Admin products</p>
+        <h2 class="mb-1">Quan ly product</h2>
+        <p class="text-muted mb-0">Danh sach duoc trinh bay gon de sua va xoa nhanh.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-dark rounded-pill px-4">Them product</a>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="table admin-table align-middle">
+        <thead>
+            <tr>
+                <th>San pham</th>
+                <th>Category</th>
+                <th>Gia</th>
+                <th class="text-end">Thao tac</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="fw-semibold">@product.Name</div>
+                        <div class="text-muted small table-subtext">@product.Description</div>
+                    </td>
+                    <td><span class="table-tag">@product.Category?.Name</span></td>
+                    <td class="fw-semibold">@product.Price.ToString("N0") VNĐ</td>
+                    <td class="text-end">
+                        <div class="action-toolbar justify-content-end">
+                            <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Sua</a>
+                            <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger rounded-pill px-3">Xoa</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,101 @@
+﻿@model _2380601787_nhdphuong_Buoi6.Models.ViewModels.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Trang chu";
+}
+
+<section class="hero-section mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="eyebrow-label mb-3">TMĐT ASP.NET Core MVC</span>
+            <h1 class="display-5 fw-bold mb-3">Giao dien ban hang ro rang, de hoc, de thao tac va san sang mo rong</h1>
+            <p class="lead text-muted mb-4 hero-copy">
+                Xem san pham theo danh muc, chi tiet tung mat hang, dang ky thanh vien nhanh va quan tri san pham trong khu vuc Admin tach biet.
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-4">Xem san pham</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-dark btn-lg rounded-pill px-4">Dang ky Member</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-sidecard">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="panel-kicker mb-2">Tai khoan san co</p>
+                        <h3 class="h4 mb-0">Dang nhap de kiem thu nhanh</h3>
+                    </div>
+                    <span class="hero-side-badge">Seeded</span>
+                </div>
+                <div class="credential-row">
+                    <span class="credential-role">Admin</span>
+                    <div>
+                        <div class="fw-semibold">admin</div>
+                        <small class="text-muted">Admin@123</small>
+                    </div>
+                </div>
+                <div class="credential-row">
+                    <span class="credential-role credential-role-member">Member</span>
+                    <div>
+                        <div class="fw-semibold">member</div>
+                        <small class="text-muted">Member@123</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="section-header">
+        <div>
+            <p class="section-kicker">Dieu huong nhanh</p>
+            <h2 class="mb-1">Danh muc san pham</h2>
+            <p class="text-muted mb-0">Chon ngay nhom san pham can xem ma khong can tim kiem thu cong.</p>
+        </div>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-3">Tat ca san pham</a>
+    </div>
+    <div class="row g-3">
+        @foreach (var category in Model.Categories)
+        {
+            <div class="col-md-4">
+                <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id" class="text-decoration-none">
+                    <div class="category-card h-100">
+                        <div class="category-card-icon">@category.Name.Substring(0, 1).ToUpper()</div>
+                        <div>
+                            <h3 class="h5 text-dark mb-2">@category.Name</h3>
+                            <p class="text-muted mb-0">@category.Description</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <div>
+            <p class="section-kicker">Noi bat</p>
+            <h2 class="mb-1">San pham de tham khao nhanh</h2>
+            <p class="text-muted mb-0">Thong tin ngắn gọn, giá rõ ràng và nút chi tiết đặt đúng vị trí thao tác.</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <div class="col-md-4">
+                <div class="product-card h-100">
+                    <img src="@product.ImageUrl" class="card-img-top product-image" alt="@product.Name" />
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge text-bg-light border mb-2 align-self-start">@product.Category?.Name</span>
+                        <h3 class="h5 mb-2">@product.Name</h3>
+                        <p class="text-muted flex-grow-1">@product.Description</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <strong class="price-label">@product.Price.ToString("N0") VNĐ</strong>
+                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Chi tiet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,10 @@
+.codex
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db
+*.sqlite
+*.log

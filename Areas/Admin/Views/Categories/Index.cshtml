@@ -1,0 +1,42 @@
+@model IReadOnlyList<_2380601787_nhdphuong_Buoi6.Models.Category>
+@{
+    ViewData["Title"] = "Quan ly category";
+}
+
+<div class="section-header">
+    <div>
+        <p class="section-kicker">Admin categories</p>
+        <h2 class="mb-1">Quan ly category</h2>
+        <p class="text-muted mb-0">Mo ta ngan, dem so san pham va nhan biet nhanh muc can chinh sua.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-dark rounded-pill px-4">Them category</a>
+</div>
+
+<div class="admin-table-wrap">
+    <table class="table admin-table align-middle">
+        <thead>
+            <tr>
+                <th>Ten</th>
+                <th>Mo ta</th>
+                <th>So san pham</th>
+                <th class="text-end">Thao tac</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@category.Name</td>
+                    <td class="table-subtext">@category.Description</td>
+                    <td><span class="table-count">@category.Products.Count</span></td>
+                    <td class="text-end">
+                        <div class="action-toolbar justify-content-end">
+                            <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-outline-dark rounded-pill px-3">Sua</a>
+                            <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-sm btn-outline-danger rounded-pill px-3">Xoa</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
